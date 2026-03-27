@@ -1,0 +1,26 @@
+#Get All Shippers
+GET http://localhost:8080/api/shipper HTTP/1.1
+
+###
+#Post Shipper
+POST http://localhost:8080/api/shippers HTTP/1.1
+Content-Type: application/json
+
+
+{
+    "companyName":"UPS",
+    "phone":"555-123455"
+}
+
+###
+#PUT Shipper
+PUT http://localhost:8080/api/shippers/1004 HTTP/1.1
+Content-Type: application/json
+
+
+{
+    "shipperID":1004,
+    "companyName":"UPS Taiwan",
+    "phone":"555-9876543"
+}
+

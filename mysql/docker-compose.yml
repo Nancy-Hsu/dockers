@@ -1,0 +1,39 @@
+services:
+  sql2022:
+    image: mcr.microsoft.com/mssql/server:latest
+    container_name: sql2022
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      SA_PASSWORD: "Pa55word!"
+    ports:
+      - "15000:1433"
+    volumes:
+      - mssql2022:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "SA", "-P", "Pa55word!", "-C", "-N", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  db-init:
+    image: mcr.microsoft.com/mssql-tools
+    depends_on:
+      sql2022:
+        condition: service_healthy
+    volumes:
+      - ./instnwnd.sql:/tmp/instnwnd.sql
+    command: >
+      /bin/bash -c "
+      /opt/mssql-tools/bin/sqlcmd -S sql2022,1433 -U SA -P Pa55word! -C -N -i /tmp/instnwnd.sql -o /tmp/result.txt ;
+      if [ $? -ne 0 ]; then echo 'SQL 初始化失敗' >> /tmp/result.txt ; fi ;
+      tail -f /tmp/result.txt
+      "
+
+
+volumes:
+  mssql2022:
+

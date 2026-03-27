@@ -1,0 +1,85 @@
+services:
+  sql2022:
+    image: mcr.microsoft.com/mssql/server:latest
+    container_name: sql2022
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    ports:
+      - "15000:1433"
+    volumes:
+      - mssql2022:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P $${MSSQL_SA_PASSWORD} -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 60s
+
+
+
+
+  db-init:
+    image: mcr.microsoft.com/mssql-tools
+    container_name: db-init
+    restart: "no"
+    depends_on:
+      sql2022:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    volumes:
+      - ./instnwnd.sql:/tmp/instnwnd.sql
+    command: >
+      /bin/bash -c "
+      /opt/mssql-tools/bin/sqlcmd -S sql2022,1433 -U SA -P $MSSQL_SA_PASSWORD -i /tmp/instnwnd.sql -o /tmp/result.txt ;
+      rc=$? ;
+      cat /tmp/result.txt ;
+      exit $rc
+      "
+
+
+  shipperservice:
+    build: ./ShipperService
+    image: nancyhsutw/shipperservice_20260324
+    container_name: shipperservice
+    restart: unless-stopped
+    depends_on:
+      sql2022:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      ConnectionStrings__NorthwindContext: "Server=sql2022,1433;Database=Northwind;User Id=SA;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
+    ports:
+      - "8080:8080"
+
+
+  blazor:
+    build: ./blazor
+    image: nancyhsutw/blazor_20260324
+    container_name: blazor
+    restart: unless-stopped
+    depends_on:
+      - shipperservice
+    environment:
+      ShipperServiceUrl: "http://shipperservice:8080"
+    ports:
+      - "8081:8080"
+
+
+  apache:
+    build: ./apache
+    image: nancyhsutw/apache_20260324
+    container_name: apache
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+
+
+
+
+volumes:
+  mssql2022:

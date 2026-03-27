@@ -1,0 +1,6 @@
+@Postgres_DatabaseFirst_HostAddress = http://localhost:5230
+
+GET {{Postgres_DatabaseFirst_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

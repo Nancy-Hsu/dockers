@@ -1,0 +1,5 @@
+C:\docker\App1\bin\Release\net7.0\publish\DotNet.Docker.exe
+C:\docker\App1\bin\Release\net7.0\publish\DotNet.Docker.dll
+C:\docker\App1\bin\Release\net7.0\publish\DotNet.Docker.deps.json
+C:\docker\App1\bin\Release\net7.0\publish\DotNet.Docker.runtimeconfig.json
+C:\docker\App1\bin\Release\net7.0\publish\DotNet.Docker.pdb

@@ -1,0 +1,46 @@
+@url= http://host.docker.internal:8080
+
+### Get All Products
+GET {{url}}/api/Products Http/1.1
+
+### GET By Id
+GET {{url}}/api/Products/1 Http/1.1
+
+### POST New Product
+POST {{url}}/api/Products Http/1.1
+Content-Type: application/json
+
+{
+  "productName": "New Product",
+  "supplierID": 1,
+  "categoryID": 1,
+  "SecurityID": "A123456789",
+  "unitPrice": 20.5,
+  "unitsInStock": 100,
+  "unitsOnOrder": 50,
+  "reorderLevel": 10,
+  "discontinued": false
+}
+### PUT Update Product
+PUT {{url}}/api/Products/78 Http/1.1
+Content-Type: application/json
+
+{
+  "productID": 78,
+  "productName": "Updated Product",
+  "supplierID": 1,
+  "categoryID": 1,
+  "SecurityID": "A123456789",
+  "unitPrice": 25.0,
+  "unitsInStock": 150,
+  "unitsOnOrder": 60,
+  "reorderLevel": 15,
+  "discontinued": false
+}
+### GET By Id
+GET {{url}}/api/Products/78 Http/1.1
+
+### DELETE Product
+DELETE {{url}}/api/Products/78 Http/1.1
+
+### END

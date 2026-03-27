@@ -1,0 +1,48 @@
+###publisher1
+POST http://host.docker.internal:9600/api/Product/addproduct HTTP/1.1
+Content-Type: application/json
+
+
+{
+  "productName": "iPhone 11",
+  "productDescription": "Apple iPhone 11",
+  "productPrice": 40000,
+  "productStock": 10
+}
+###publisher1
+POST http://host.docker.internal:9600/api/Product/addproduct HTTP/1.1
+Content-Type: application/json
+
+
+{
+  "productName": "iPhone 12",
+  "productDescription": "Apple iPhone 12",
+  "productPrice": 40000,
+  "productStock": 10
+}
+
+
+###publisher2
+POST http://host.docker.internal:9601/api/Product/addproduct HTTP/1.1
+Content-Type: application/json
+
+
+{
+  "productName": "iPhone 13",
+  "productDescription": "Apple iPhone 13",
+  "productPrice": 40000,
+  "productStock": 10
+}
+
+
+###publisher2
+POST http://host.docker.internal:9601/api/Product/addproduct HTTP/1.1
+Content-Type: application/json
+
+
+{
+  "productName": "iPhone 14",
+  "productDescription": "Apple iPhone 14",
+  "productPrice": 40000,
+  "productStock": 10
+}

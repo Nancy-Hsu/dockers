@@ -1,0 +1,46 @@
+services:
+  webapi1:
+    container_name: backendweb1
+    image:  nancyhsutw/rediscache:20260326
+    build:
+     context: RedisDBCache/.
+     dockerfile: Dockerfile
+    ports:
+     - "9990:8080"
+    depends_on:
+     - redisdb
+  webapi2:
+    container_name: backendweb2
+    image:  nancyhsutw/rediscache:20260326
+    ports:
+     - "9991:8080"
+    depends_on:
+     - webapi1
+  webapi3:
+    container_name: backendweb3
+    image:  nancyhsutw/rediscache:20260326
+    ports:
+     - "9992:8080"
+    depends_on:
+     - webapi1
+  redisdb:
+    container_name: rediscachedb
+    image: redis:latest
+    ports:
+     - "20000:6379"
+    depends_on:
+     - mssqldb
+  mssqldb:
+    container_name: mssqldb
+    image: "mcr.microsoft.com/mssql/server:latest"
+    ports:
+     - "30000:1433"
+    environment:
+     SA_PASSWORD: "Pa55word!"
+     ACCEPT_EULA: "Y"
+     MSSQL_PID: "Express"
+    volumes:
+     - mssqldbvolumes:/var/opt/mssql
+# Volumes to persist data used by the SQL Server
+volumes:
+  mssqldbvolumes:

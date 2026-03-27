@@ -1,0 +1,146 @@
+#加入Bridge網路，讓其他專案也能連接此資料庫
+networks:
+  default:
+    driver: bridge
+
+
+services:
+  #加入API Gateway服務
+  apigateway:
+    container_name: ApiGateway
+    image: nancyhsutw/apigateway:20260327
+    build:
+      context: ./ApiGateway
+      dockerfile: Dockerfile
+    ports:
+      - "8888:8080"
+    depends_on:
+      - productbackend1
+      - productbackend2
+    networks:
+      - default
+  #加入Product API Backend 服務
+  productbackend1:
+    build:
+      context: ./ProductAPI
+      dockerfile: Dockerfile
+    #加入Image名稱:nancyhsutw請改成各位的DockerHub帳號
+    image: nancyhsutw/productbackend:20260327
+    container_name: productbackend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sqldb
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqldb,1433;Database=Northwind;User Id=SA;Password=Pa55word!;TrustServerCertificate=True;"
+    networks:
+      - default
+  #加入Product API Backend 服務
+  productbackend2:
+    build:
+      context: ./ProductAPI
+      dockerfile: Dockerfile
+    #加入Image名稱:nancyhsutw請改成各位的DockerHub帳號
+    image: nancyhsutw/productbackend:20260327
+    container_name: productbackend2
+    restart: unless-stopped
+    ports:
+      - "8079:8080"
+    depends_on:
+      - sqldb
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqldb,1433;Database=Northwind;User Id=SA;Password=Pa55word!;TrustServerCertificate=True;"
+    networks:
+      - default
+  #加入angular前端服務
+  angularfrontend:
+    build:
+      context: ./ng-app
+      dockerfile: Dockerfile
+    #加入Image名稱:nancyhsutw請改成各位的DockerHub帳號
+    image: nancyhsutw/angularfrontend:20260327
+    container_name: angularfrontend
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      - productbackend1
+    networks:
+      - default
+
+
+  #加入Vue前端服務
+  vuefrontend:
+    build:
+      context: ./vue-app
+      dockerfile: Dockerfile
+    #加入Image名稱:nancyhsutw請改成各位的DockerHub帳號
+    image: nancyhsutw/vuefrontend:20260327
+    container_name: vuefrontend
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    depends_on:
+      - productbackend1
+    networks:
+      - default
+ 
+  #加入React前端服務
+  reactfrontend:
+    build:
+      context: ./mui-demo
+      dockerfile: Dockerfile
+    #加入Image名稱:nancyhsutw請改成各位的DockerHub帳號
+    image: nancyhsutw/reactfrontend:20260327
+    container_name: reactfrontend
+    restart: unless-stopped
+    ports:
+      - "8083:80"
+    depends_on:
+      - productbackend1
+    networks:
+      - default
+
+
+  sqldb:
+    image: mcr.microsoft.com/mssql/server:latest
+    container_name: sqldb
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      SA_PASSWORD: "Pa55word!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql2022:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "SA", "-P", "Pa55word!", "-C", "-N", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    #SQL使用Bridge網路
+    networks:
+      - default
+
+
+
+
+  db-init:
+    build:
+      context: ./db-init
+      dockerfile: Dockerfile
+    image: nancyhsutw/db-init:20260327
+    depends_on:
+      sqldb:
+        condition: service_healthy
+    command: >
+      /bin/bash -c "
+      /opt/mssql-tools/bin/sqlcmd -S sqldb,1433 -U SA -P Pa55word! -C -N -i /tmp/instnwnd.sql -o /tmp/result.txt ;
+      if [ $? -ne 0 ]; then echo 'SQL 初始化失敗' >> /tmp/result.txt ; fi ;
+      tail -f /tmp/result.txt
+      "
+volumes:
+  mssql2022:

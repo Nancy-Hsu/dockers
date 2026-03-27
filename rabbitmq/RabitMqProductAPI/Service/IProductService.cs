@@ -1,0 +1,13 @@
+using RabitMqProductAPI.Models;
+
+
+namespace RabitMqProductAPI.Services;
+public interface IProductService
+{
+    //using RabitMqProductAPI.Models;
+    public IEnumerable<Product> GetProductList();
+    public Product GetProductById(int id);
+    public Product AddProduct(Product product);
+    public Product UpdateProduct(Product product);
+    public bool DeleteProduct(int Id);
+}

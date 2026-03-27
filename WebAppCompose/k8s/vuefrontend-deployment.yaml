@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert
+    kompose.version: 1.38.0 (a8f5d1cbd)
+  labels:
+    io.kompose.service: vuefrontend
+  name: vuefrontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: vuefrontend
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert
+        kompose.version: 1.38.0 (a8f5d1cbd)
+      labels:
+        io.kompose.service: vuefrontend
+    spec:
+      containers:
+        - image: nancyhsutw/vuefrontend:20260327
+          name: vuefrontend
+          ports:
+            - containerPort: 80
+              protocol: TCP
+      restartPolicy: Always

@@ -1,0 +1,76 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/Products",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/Products",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Period": "1m",
+        "Limit": 5,
+        "PeriodTimeSpan": 60,
+        "ClientWhitelist": [],
+        "HttpStatusCode": 429,
+        "QuotaExceededMessage": "Too many requests. Please try again later."
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Products/ProductOrders",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/Products/ProductOrders",
+      "UpstreamHttpMethod": [ "GET" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Period": "1m",
+        "Limit": 5,
+        "PeriodTimeSpan": 60,
+        "ClientWhitelist": [],
+        "HttpStatusCode": 429,
+        "QuotaExceededMessage": "Too many requests. Please try again later."
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Products/ProductOrderRows/{productId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/Products/ProductOrderRows/{productId}",
+      "UpstreamHttpMethod": [ "GET" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Period": "1m",
+        "Limit": 5,
+        "PeriodTimeSpan": 60,
+        "ClientWhitelist": [],
+        "HttpStatusCode": 429,
+        "QuotaExceededMessage": "Too many requests. Please try again later."
+      }
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5000",
+    "RateLimitOptions": {
+      "DisableRateLimitHeaders": false,
+      "ClientIdHeader": "X-Forwarded-For",
+      "HttpStatusCode": 429,
+      "QuotaExceededMessage": "Too many requests. Please try again later."
+    }
+  }
+}

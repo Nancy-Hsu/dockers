@@ -1,0 +1,12 @@
+services:
+  node-runner:
+    image: node:latest
+    container_name: node-runner
+    volumes:
+      - my_volume:/usr/src/app
+    working_dir: /usr/src/app
+    entrypoint: ["node", "HelloWorld.js"]
+    # 自動刪除容器（模擬 --rm）
+    restart: "no"
+volumes:
+  my_volume:

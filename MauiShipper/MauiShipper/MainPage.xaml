@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiShipper.MainPage"
+            xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             ios:Page.UseSafeArea="true"
+             x:Name="ThePage"
+             Title="Shippers Manipulation">
+
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add New" Clicked="OnAddNewShipper" />
+        <ToolbarItem Text="Refresh" Clicked="OnRefresh" />
+    </ContentPage.ToolbarItems>
+
+
+    <Grid>
+        <ListView ItemsSource="{Binding}"
+                  ItemTapped="OnEditShipper"
+                  IsPullToRefreshEnabled="True"
+                  Refreshing="OnRefresh">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding CompanyName}" Detail="{Binding Phone}">
+                        <TextCell.ContextActions>
+                            <MenuItem Clicked="OnDeleteShipper"
+                        CommandParameter="{Binding}"
+                        Text="Delete" IsDestructive="True" />
+                        </TextCell.ContextActions>
+                    </TextCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+
+        <!-- Challenge exercise - add Activity Indicator -->
+        <StackLayout IsVisible="{Binding Source={x:Reference ThePage}, Path=IsBusy}"
+                    HorizontalOptions="Center" VerticalOptions="CenterAndExpand" Padding="20">
+            <Label Text="Loading Data..." TextColor="Azure" HorizontalOptions="Center" />
+            <ActivityIndicator IsRunning="{Binding Source={x:Reference ThePage}, Path=IsBusy}" Color="Navy" >
+            </ActivityIndicator>
+        </StackLayout>
+
+
+    </Grid>
+
+
+</ContentPage>

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert
+    kompose.version: 1.38.0 (a8f5d1cbd)
+  labels:
+    io.kompose.service: db-init
+  name: db-init
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: db-init
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert
+        kompose.version: 1.38.0 (a8f5d1cbd)
+      labels:
+        io.kompose.service: db-init
+    spec:
+      containers:
+        - args:
+            - /bin/bash
+            - -c
+            - ' /opt/mssql-tools/bin/sqlcmd -S sqldb,1433 -U SA -P Pa55word! -C -N -i /tmp/instnwnd.sql -o /tmp/result.txt ; if [ $()? -ne 0 ]; then echo ''SQL 初始化失敗'' >> /tmp/result.txt ; fi ; tail -f /tmp/result.txt '
+          image: nancyhsutw/db-init:20260327
+          name: db-init
+      restartPolicy: Always

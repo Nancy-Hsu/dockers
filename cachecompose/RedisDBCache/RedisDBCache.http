@@ -1,0 +1,33 @@
+@RedisDBCache_HostAddress = http://localhost:5161
+
+GET {{RedisDBCache_HostAddress}}/weatherforecast/
+Accept: application/json
+
+### Get RSS Data
+POST http://localhost:9990/api/Analytics/CreatePosts/sarath-lal7 HTTP/1.1
+
+
+
+
+###Get All Data(WebApi1)
+GET http://localhost:9990/api/Analytics/GetAll/sarath-lal7/true HTTP/1.1
+
+
+###Get All Data(WebApi2)
+GET http://localhost:9991/api/Analytics/GetAll/sarath-lal7/true HTTP/1.1
+
+
+###Get All Data(WebApi3)
+GET http://localhost:9992/api/Analytics/GetAll/sarath-lal7/true HTTP/1.1
+
+
+#### Get RSS Data
+POST http://localhost:9990/api/Analytics/CreatePosts/sarthak-varshney HTTP/1.1
+
+
+####Get All Data(WebApi2)
+GET http://localhost:9991/api/Analytics/GetAll/sarthak-varshney/true HTTP/1.1
+
+
+####Get All Data(WebApi3)
+GET http://localhost:9992/api/Analytics/GetAll/sarthak-varshney/true HTTP/1.1

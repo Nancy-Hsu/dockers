@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert
+    kompose.version: 1.38.0 (a8f5d1cbd)
+  labels:
+    io.kompose.service: productbackend1
+  name: productbackend1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      io.kompose.service: productbackend1
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert
+        kompose.version: 1.38.0 (a8f5d1cbd)
+      labels:
+        io.kompose.service: productbackend1
+    spec:
+      containers:
+        - env:
+            - name: ConnectionStrings__DefaultConnection
+              value: Server=sqldb,1433;Database=Northwind;User Id=SA;Password=Pa55word!;TrustServerCertificate=True;
+          image: nancyhsutw/productbackend:20260327
+          name: productbackend
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+      restartPolicy: Always

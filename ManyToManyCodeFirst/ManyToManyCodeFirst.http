@@ -1,0 +1,6 @@
+@ManyToManyCodeFirst_HostAddress = http://localhost:5196
+
+GET {{ManyToManyCodeFirst_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

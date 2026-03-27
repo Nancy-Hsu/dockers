@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: kompose convert
+    kompose.version: 1.38.0 (a8f5d1cbd)
+  labels:
+    io.kompose.service: vuefrontend
+  name: vuefrontend
+spec:
+  ports:
+    - name: "8082"
+      port: 8082
+      targetPort: 80
+  selector:
+    io.kompose.service: vuefrontend

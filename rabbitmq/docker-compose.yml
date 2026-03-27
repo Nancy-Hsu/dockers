@@ -1,0 +1,35 @@
+services:
+  rabbitconsummer:
+    container_name: rabbitclient
+    image:  nancyhsutw/rabbitmqclient:20260326
+    build:
+     context: RabitMqProduct.ConsoleApp/.
+     dockerfile: Dockerfile
+    depends_on:
+     - rabbitproducer2
+  rabbitproducer1:
+    container_name: messagequeue1
+    image:  nancyhsutw/rabbitapi:20260326
+    build:
+     context: RabitMqProductAPI/.
+     dockerfile: Dockerfile
+    ports:
+     - "9600:8080"
+    depends_on:
+     - rabbitmqdb
+  rabbitproducer2:
+    container_name: messagequeue2
+    image:  nancyhsutw/rabbitapi:20260326
+    build:
+     context: RabitMqProductAPI/.
+     dockerfile: Dockerfile
+    ports:
+     - "9601:8080"
+    depends_on:
+     - rabbitproducer1
+  rabbitmqdb:
+    container_name: myrabbitmq
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+      - "5672:5672"

@@ -1,0 +1,6 @@
+@RabitMqProductAPI_HostAddress = http://localhost:5027
+
+GET {{RabitMqProductAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

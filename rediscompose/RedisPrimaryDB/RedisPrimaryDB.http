@@ -1,0 +1,6 @@
+@RedisPrimaryDB_HostAddress = http://localhost:5059
+
+GET {{RedisPrimaryDB_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

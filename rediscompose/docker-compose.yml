@@ -1,0 +1,16 @@
+services:
+  redisprimarydb:
+    container_name: redisprimarydb
+    image:  nancyhsutw/redisprimarydb:20251106
+    build:
+     context: RedisPrimaryDB/.
+     dockerfile: Dockerfile
+    ports:
+     - "8884:8080"
+    depends_on:
+     - redisdb
+  redisdb:
+    container_name: redisdb
+    image: redis:latest
+    ports:
+      - "8883:6379"
